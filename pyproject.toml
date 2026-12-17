@@ -53,7 +53,7 @@ packages = [
 
 
 [tool.poetry.dependencies]
-python = ">=3.9, <3.14"
+python = ">=3.9, <3.16"
 numpy = [
     {version = ">=1.22, <2.0.0", python = "<3.12"},
     {version = ">=1.26, <2.0.0", python = "3.12"},  # numpy <1.26 fails to install on Python 3.12

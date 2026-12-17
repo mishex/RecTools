@@ -14,6 +14,7 @@
 
 # pylint: disable=attribute-defined-outside-init
 
+import pickle
 import typing as tp
 from collections.abc import Hashable
 from datetime import datetime
@@ -117,6 +118,13 @@ class TestDataset:
         assert dataset.n_hot_items == 3
         actual_schema = dataset.get_schema()
         assert actual_schema == self.expected_schema
+
+    def test_pickle_roundtrip_with_datetime(self) -> None:
+        dataset = Dataset.construct(self.interactions_df)
+
+        restored = pickle.loads(pickle.dumps(dataset))
+
+        pd.testing.assert_frame_equal(restored.interactions.df, dataset.interactions.df)
 
     @pytest.mark.parametrize("user_id_col", ("id", Columns.User))
     @pytest.mark.parametrize("item_id_col", ("id", Columns.Item))

@@ -76,7 +76,9 @@ class Interactions:
             raise TypeError(f"Column '{Columns.Weight}' must be numeric")
 
         try:
-            df[Columns.Datetime] = df[Columns.Datetime].astype("datetime64[ns]")
+            # Assign an ndarray so pandas 2.3 builds a pickle-compatible datetime block.
+            # Assigning a Series makes Dataset pickle fail when the object is restored.
+            df[Columns.Datetime] = df[Columns.Datetime].astype("datetime64[ns]").to_numpy()
         except ValueError:
             raise TypeError(f"Column '{Columns.Datetime}' must be convertible to 'datetime64' type")
 

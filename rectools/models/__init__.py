@@ -49,18 +49,39 @@ from .pure_svd import PureSVDModel
 from .random import RandomModel
 from .serialization import load_model, model_from_config, model_from_params
 
-try:
-    from .lightfm import LightFMWrapperModel
-except ImportError:  # pragma: no cover
-    from ..compat import LightFMWrapperModel  # type: ignore
 
-try:
-    from .nn.dssm import DSSMModel
-    from .nn.transformers.bert4rec import BERT4RecModel
-    from .nn.transformers.hstu import HSTUModel
-    from .nn.transformers.sasrec import SASRecModel
-except ImportError:  # pragma: no cover
-    from ..compat import BERT4RecModel, DSSMModel, HSTUModel, SASRecModel  # type: ignore
+def __getattr__(name: str):
+    if name == "LightFMWrapperModel":
+        try:
+            from .lightfm import LightFMWrapperModel
+        except ImportError:  # pragma: no cover
+            from ..compat import LightFMWrapperModel
+        return LightFMWrapperModel
+    if name == "DSSMModel":
+        try:
+            from .nn.dssm import DSSMModel
+        except ImportError:  # pragma: no cover
+            from ..compat import DSSMModel
+        return DSSMModel
+    if name == "BERT4RecModel":
+        try:
+            from .nn.transformers.bert4rec import BERT4RecModel
+        except ImportError:  # pragma: no cover
+            from ..compat import BERT4RecModel
+        return BERT4RecModel
+    if name == "HSTUModel":
+        try:
+            from .nn.transformers.hstu import HSTUModel
+        except ImportError:  # pragma: no cover
+            from ..compat import HSTUModel
+        return HSTUModel
+    if name == "SASRecModel":
+        try:
+            from .nn.transformers.sasrec import SASRecModel
+        except ImportError:  # pragma: no cover
+            from ..compat import SASRecModel
+        return SASRecModel
+    raise AttributeError(name)
 
 
 __all__ = (
